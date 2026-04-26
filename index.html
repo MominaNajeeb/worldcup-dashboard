@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIFA World Cup Dashboard</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <header class="hero">
+<h1>
+  FIFA World Cup Dashboard
+  <span class="ball-container">
+    <span class="moving-ball">⚽</span>
+    <span class="shadow"></span>
+  </span>
+</h1>
+  <p>Interactive visualization of World Cup tournaments, matches, and players</p>
+
+  <div class="student-info">
+    <span> By Momina Najeeb</span>
+    <span>Reg No: 2023334</span>
+  </div>
+  <div class="guide">
+  <div class="tips-grid">
+    <div class="tip-box">Select a year</div>
+    <div class="tip-box">Click a match to view players</div>
+    <div class="tip-box">Hover over charts for details</div>
+    <div class="tip-box">Use dropdowns to reconfigure visualizations</div>
+  </div>
+</div>
+</header>
+
+<div class="controls">
+    <label>Select Year:</label>
+    <select id="yearFilter"></select>
+
+    <label>Select Metric:</label>
+    <select id="metricSelect">
+      <option value="GoalsScored">Goals Scored</option>
+      <option value="Attendance">Attendance</option>
+    </select>
+  </div>
+
+  <div id="summaryCards"></div>
+
+  <h2>Tournament Overview</h2>
+  <svg id="mainChart" width="900" height="450"></svg>
+
+  <div class="charts-grid">
+  <div class="chart-card">
+    <h2>Attendance by Year</h2>
+    <svg id="attendanceChart" width="500" height="350"></svg>
+  </div>
+
+  <div class="chart-card">
+    <h2>Top Winners</h2>
+    <svg id="winnerChart" width="500" height="350"></svg>
+  </div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card">
+    <h2>Winner Share Donut Chart</h2>
+    <select id="donutSort">
+      <option value="default">Default Order</option>
+      <option value="winsDesc">Sort by Wins</option>
+      <option value="nameAsc">Sort by Country Name</option>
+    </select>
+    <svg id="donutChart" width="500" height="400"></svg>
+  </div>
+
+  <div class="chart-card">
+    <h2>Goals vs Attendance Scatter Plot</h2>
+
+    <label>X-Axis:</label>
+    <select id="scatterX">
+      <option value="GoalsScored">Goals Scored</option>
+      <option value="QualifiedTeams">Qualified Teams</option>
+      <option value="MatchesPlayed">Matches Played</option>
+    </select>
+
+    <label>Y-Axis:</label>
+    <select id="scatterY">
+      <option value="Attendance">Attendance</option>
+      <option value="GoalsScored">Goals Scored</option>
+      <option value="MatchesPlayed">Matches Played</option>
+    </select>
+
+    <svg id="scatterChart" width="500" height="400"></svg>
+  </div>
+</div>
+
+  <h2>Matches in Selected Year</h2>
+  <div id="matchesList"></div>
+
+  <h2>Players in Selected Match</h2>
+  <div id="playersList"></div>
+
+  <div id="tooltip"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

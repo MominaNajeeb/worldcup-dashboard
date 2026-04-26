@@ -1,0 +1,223 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #ffe6f0, #f5e6ff);
+  color: #333;
+}
+
+/* Header */
+.hero {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #ff99cc, #cc99ff);
+  color: white;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.hero p {
+  margin: 10px 0;
+}
+
+.student-info {
+  margin-top: 10px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Controls */
+.controls {
+  margin: 20px;
+  text-align: center;
+}
+
+select {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px;
+}
+
+/* Cards */
+#summaryCards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px;
+}
+
+.card {
+  padding: 15px 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Sections */
+h2 {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* Match & player lists */
+#matchesList div,
+#playersList div {
+  padding: 8px;
+  margin: 5px 20px;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#matchesList div:hover,
+#playersList div:hover {
+  background: #ffd6eb;
+}
+
+/* Tooltip */
+#tooltip {
+  position: absolute;
+  background: #333;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  display: none;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 30px 20px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+svg {
+  display: block;
+  margin: auto;
+}
+
+.guide {
+  margin-top: 15px;
+  background: rgba(255,255,255,0.6);
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: inline-block;
+  font-size: 14px;
+  color: #000;
+  text-align: left; /* 🔥 ADD THIS */
+}
+
+.guide ul {
+  margin: 0;
+  padding-left: 20px;
+  text-align: left; /* 🔥 ADD THIS */
+}
+
+.tips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.tip-box {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 13px;
+}
+
+.ball-container {
+  display: inline-block;
+  position: relative;
+  margin-left: 10px;
+}
+
+/* Ball */
+.moving-ball {
+  display: inline-block;
+  font-size: 28px;
+  animation: bounceBall 1s ease-in-out infinite;
+}
+
+/* Shadow */
+.shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: shadowBounce 1s ease-in-out infinite;
+}
+
+/* Movement animation */
+
+
+@keyframes bounceBall {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05, 0.95);
+  }
+}
+
+@keyframes shadowBounce {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0.2;
+  }
+}
+
+
+rect, circle, path {
+  transition: all 0.25s ease;
+}
+
+rect:hover,
+circle:hover,
+path:hover {
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #summaryCards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  svg {
+    max-width: 100%;
+  }
+}
